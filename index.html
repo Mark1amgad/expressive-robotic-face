@@ -240,6 +240,18 @@ section:not(.hero){scroll-margin-top:90px}
 @media(max-width:620px){.hero-stage{padding-top:30px}.hero-copy h1{font-size:clamp(3rem,13vw,4.2rem)}.hero-centerpiece{min-height:78vw}.hero-centerpiece .hero-image{width:95%}.experience{height:230vh}.experience-pin{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto auto;padding:18px 16px}.experience-robot-wrap{grid-column:1;grid-row:2;height:42vh;min-height:250px}.experience-robot-wrap img{max-height:42vh;width:95%}.experience-ring{width:70vw}.experience-copy{grid-column:1;grid-row:3;text-align:center;margin:auto}.experience-copy h2{font-size:2.5rem}.experience-copy p{font-size:.92rem;margin:0 auto}.experience-progress{grid-row:4}.experience-hint{display:none}.steps-visual,.hardware-gallery,.usecase-grid,.download-cards{grid-template-columns:1fr}.step-card{min-height:0}.step-icon{margin:10px 0}.mini-pipeline{gap:8px;font-size:.58rem}.hardware-gallery img{height:auto;max-height:280px}.business-band{display:grid;padding:23px}.achievement-row{grid-template-columns:1fr 1fr}.achievement-stamp{min-width:0;padding:14px}.achievement-stamp strong{font-size:2.1rem}}
 @media(prefers-reduced-motion:reduce){.experience-robot-wrap img{transition:none!important}}
 
+
+/* Real CAD-derived 3D product viewer */
+.model-stage{position:relative;isolation:isolate;overflow:hidden}
+.model-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:2;touch-action:pan-y}
+.hero-model-stage{width:100%;aspect-ratio:1/1;border-radius:18px;background:radial-gradient(circle at 50% 42%,#dfe8ff 0,#f5f2eb 58%,#e8e5dc 100%);box-shadow:14px 14px 0 #f07843}
+.hero-model-stage .model-fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:1;transition:opacity .35s;z-index:1}
+.hero-model-stage.is-ready .model-fallback,.story-model-stage.is-ready .model-fallback{opacity:0;pointer-events:none}
+.model-hint{position:absolute;z-index:3;left:15px;bottom:14px;padding:7px 11px;border-radius:99px;background:#17202ae8;color:white;font-size:.62rem;letter-spacing:.12em;font-weight:800;pointer-events:none}
+.story-model-stage{width:min(100%,520px);height: min(56vh,500px);min-height:280px;margin:auto;background:radial-gradient(circle,#e4eaff 0,#f4f1e9 70%);border-radius:22px}
+.story-model-stage .model-fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:1}
+@media(max-width:700px){.hero-model-stage{box-shadow:8px 8px 0 #f07843}.story-model-stage{height:340px;min-height:0}}
+@media(prefers-reduced-motion:reduce){.model-stage canvas{touch-action:auto}}
 </style>
 </head>
 <body><div class="wrap">
@@ -247,14 +259,14 @@ section:not(.hero){scroll-margin-top:90px}
 <main>
 <section class="hero hero-stage" id="product" style="border:0">
  <div class="hero-copy"><div class="eyebrow">HAZALKOUM ROBOTICS · MEET THE FUTURE OF INTERACTION</div><h1>Meet <span>Hazalkoum.</span></h1><p class="lead">A friendly robotic face that listens, talks and expresses — bringing AI into the real world.</p><div class="actions"><a class="btn" href="#experience">Meet Hazalkoum ↓</a><a class="btn secondary" href="#use-cases">Who is it for?</a></div></div>
- <div class="hero-centerpiece"><div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div><img id="heroBot" class="hero-image zoomable" src="IMG-20261212-WA0012.jpg" alt="Hazalkoum expressive robotic face"><span class="hero-status"><i></i> READY TO INTERACT</span></div>
+ <div class="hero-centerpiece"><div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div><div class="model-stage hero-model-stage"><canvas id="heroModel" aria-label="Interactive 3D model of Hazalkoum"></canvas><img id="heroBot" class="hero-image model-fallback" src="IMG-20261212-WA0012.jpg" alt="Hazalkoum expressive robotic face"><span class="model-hint">3D MODEL · SCROLL TO ROTATE</span></div><span class="hero-status"><i></i> READY TO INTERACT</span></div>
  <div class="hero-bottom"><span>SCROLL TO MEET ME</span><span class="scroll-line"></span><span>01 / 04</span></div>
 </section>
 
 <section class="experience" id="experience" aria-label="Meet Hazalkoum">
  <div class="experience-pin">
   <div class="experience-top"><span>MEET HAZALKOUM</span><span id="storyCount">01 — 04</span></div>
-  <div class="experience-robot-wrap"><div class="experience-ring"></div><img id="storyRobot" src="IMG-20261212-WA0012.jpg" alt="Hazalkoum robotic face"></div>
+  <div class="experience-robot-wrap model-stage story-model-stage"><div class="experience-ring"></div><canvas id="storyModel" aria-label="Scroll-controlled 3D model of Hazalkoum"></canvas><img id="storyRobot" class="model-fallback" src="IMG-20261212-WA0012.jpg" alt="Hazalkoum robotic face"></div>
   <div class="experience-copy"><span class="kicker" id="storyKicker">MORE THAN A CHATBOT</span><h2 id="storyTitle">AI with a face.</h2><p id="storyText">Hazalkoum turns conversations into a physical, expressive experience.</p></div>
   <div class="experience-progress"><span id="experienceProgress"></span></div>
   <div class="experience-hint">KEEP SCROLLING <span>↓</span></div>
@@ -340,4 +352,49 @@ if('IntersectionObserver' in window){
 const navLinks=[...document.querySelectorAll('.nav a')];
 const sections=navLinks.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
 if('IntersectionObserver' in window){const navObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-25% 0px -65% 0px'});sections.forEach(s=>navObserver.observe(s))}
-</script></body></html>
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
+const MODEL_URL='./hazalkoum-mechanical-model.glb';
+const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function createViewer(canvasId,stage,scrollDriven=false){
+ const canvas=document.getElementById(canvasId); if(!canvas)return null;
+ const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'low-power'});
+ renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.7));
+ renderer.outputColorSpace=THREE.SRGBColorSpace;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;
+ renderer.toneMappingExposure=1.25;
+ const scene=new THREE.Scene();
+ const camera=new THREE.PerspectiveCamera(34,1,.01,100);camera.position.set(0,0,5.2);
+ scene.add(new THREE.HemisphereLight(0xffffff,0x75809a,2.1));
+ const key=new THREE.DirectionalLight(0xffffff,3.2);key.position.set(3,4,5);scene.add(key);
+ const rim=new THREE.DirectionalLight(0x6e91ff,2.1);rim.position.set(-4,1,-3);scene.add(rim);
+ const group=new THREE.Group();scene.add(group);
+ let ready=false,baseY=0;
+ const loader=new GLTFLoader();
+ loader.load(MODEL_URL,gltf=>{
+  const model=gltf.scene;
+  const box=new THREE.Box3().setFromObject(model),size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3());
+  model.position.sub(center);
+  const scale=2.65/Math.max(size.x,size.y,size.z);model.scale.setScalar(scale);
+  model.traverse(o=>{if(o.isMesh){o.castShadow=false;o.receiveShadow=false;if(o.material){o.material.roughness=.58;o.material.metalness=.16}}});
+  group.add(model);ready=true;stage.classList.add('is-ready');
+  // CAD export uses its native coordinate frame; establish a front-facing presentation.
+  group.rotation.set(-.08,Math.PI,0);baseY=group.rotation.y;
+  resize();
+ },undefined,err=>console.warn('Hazalkoum 3D model could not load:',err));
+ function resize(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+ const ro=new ResizeObserver(resize);ro.observe(stage);resize();
+ let pointerX=0,pointerY=0;
+ if(!scrollDriven){stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();pointerX=((e.clientX-r.left)/r.width-.5)*.22;pointerY=((e.clientY-r.top)/r.height-.5)*.12},{passive:true});}
+ function frame(){requestAnimationFrame(frame);if(ready){if(scrollDriven){const r=stage.closest('#experience').getBoundingClientRect();const span=Math.max(1,stage.closest('#experience').offsetHeight-window.innerHeight);const p=Math.min(1,Math.max(0,-r.top/span));group.rotation.y=baseY+(reduced?0:(p*Math.PI*1.55));group.rotation.x=-.08+Math.sin(p*Math.PI)*.12;group.position.y=Math.sin(p*Math.PI)*.08;}else if(!reduced){group.rotation.y+=(baseY+pointerX-group.rotation.y)*.045;group.rotation.x+=(-.08+pointerY-group.rotation.x)*.045;}}renderer.render(scene,camera)}
+ frame();return {resize};
+}
+const heroStage=document.querySelector('.hero-model-stage');
+const storyStage=document.querySelector('.story-model-stage');
+createViewer('heroModel',heroStage,false);
+createViewer('storyModel',storyStage,true);
+</script>
+</body></html>
