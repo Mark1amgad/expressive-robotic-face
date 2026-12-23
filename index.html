@@ -179,75 +179,153 @@ section:not(.hero){scroll-margin-top:90px}
 @media(max-width:620px){.hero-stage{padding-top:35px}.hero-copy h1{font-size:clamp(2.5rem,12vw,4rem)}.hero-centerpiece{min-height:clamp(280px,88vw,390px)}.hero-bottom{bottom:14px}.scroll-buddy{width:76px;height:76px;right:12px;bottom:14px}.scroll-buddy .buddy-mouth{bottom:21%;width:13px}.buddy-bubble{right:98px;bottom:28px;font-size:.72rem;max-width:58vw}.hero-status{font-size:.58rem}.hero-centerpiece:before{width:75vw}}
 @media(prefers-reduced-motion:reduce){.hero-orbit,.scroll-buddy:after,.scroll-buddy.talking .buddy-mouth{animation:none!important}}
 
+
+/* Startup-first visual storytelling */
+.hero-stage{min-height:calc(100svh - 75px);grid-template-columns:.82fr 1.18fr;padding:42px 0 70px;gap:12px}
+.hero-copy h1{font-size:clamp(3.2rem,7vw,6.6rem);max-width:650px}
+.hero-copy .lead{font-size:clamp(1rem,1.6vw,1.25rem);max-width:470px}
+.hero-centerpiece{min-height:min(76vh,720px)}
+.hero-centerpiece .hero-image{width:min(100%,640px)}
+.hero-centerpiece:before{width:min(50vw,620px);background:radial-gradient(circle,#245bd62c,transparent 68%)}
+.experience{height:270vh;padding:0;border:0!important;position:relative}
+.experience-pin{height:100svh;position:sticky;top:0;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr auto;align-items:center;padding:26px max(4vw,24px);background:linear-gradient(135deg,#f4f1e9,#e9eef9)}
+.experience-top{grid-column:1/-1;display:flex;justify-content:space-between;font-size:.68rem;letter-spacing:.16em;font-weight:850;color:#245bd6}
+.experience-robot-wrap{grid-column:2;grid-row:2;position:relative;display:grid;place-items:center;height:min(68vh,680px);perspective:1000px}
+.experience-robot-wrap img{width:min(90%,600px);max-height:65vh;object-fit:contain;filter:drop-shadow(0 28px 28px #17202a22);transform-style:preserve-3d;will-change:transform}
+.experience-ring{position:absolute;width:min(42vw,520px);aspect-ratio:1;border:1px solid #245bd644;border-radius:50%;box-shadow:0 0 0 25px #245bd609,0 0 0 55px #f0784310}
+.experience-copy{grid-column:1;grid-row:2;max-width:500px;z-index:2}
+.experience-copy h2{font-size:clamp(2.6rem,5vw,5rem);margin:12px 0}
+.experience-copy p{font-size:1.08rem;max-width:420px;color:#59636d}
+.experience-progress{grid-column:1/-1;height:3px;background:#17202a18;align-self:end;margin-bottom:16px}
+.experience-progress span{display:block;height:100%;width:0;background:#245bd6;transform-origin:left}
+.experience-hint{grid-column:1/-1;text-align:center;font-size:.63rem;letter-spacing:.17em;font-weight:850;color:#66717c}
+.experience-hint span{color:#ef7845;font-size:1rem;margin-left:8px}
+.steps-visual{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+.step-card{background:#fffdf8;border:1px solid #17202a16;border-radius:18px;padding:22px;min-height:225px;position:relative;overflow:hidden;transition:transform .35s,box-shadow .35s}
+.step-card:hover{transform:translateY(-8px);box-shadow:0 20px 40px #17202a13}
+.step-card>span{font-size:.7rem;letter-spacing:.15em;color:#245bd6;font-weight:900}
+.step-icon{font-size:2.8rem;color:#ef7845;margin:20px 0 12px}
+.step-card h3{margin:0 0 5px}.step-card p{margin:0;color:var(--muted);font-size:.88rem}
+.mini-pipeline{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:22px;padding:15px;border-radius:99px;background:#e7ecf7;color:#245bd6;font-size:.7rem;letter-spacing:.12em;font-weight:900}
+.control-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:35px;align-items:center}
+.control-shot{margin:0;padding:12px;background:#17202a;border-radius:18px;box-shadow:0 20px 50px #17202a18}
+.control-shot img{width:100%;display:block;border-radius:10px;cursor:zoom-in}
+.control-shot figcaption{color:#fff;text-align:center;font-size:.72rem;padding:9px}
+.hardware-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:25px}
+.hardware-gallery figure{margin:0;padding:10px;background:#fffdf8;border-radius:16px;border:1px solid var(--line)}
+.hardware-gallery img{width:100%;height:250px;object-fit:contain;background:#12161b;border-radius:10px;cursor:zoom-in}
+.hardware-gallery figcaption{font-weight:800;font-size:.82rem;padding:10px 4px 2px}
+.tech-details details{background:#e9edf6;border:1px solid #245bd633;border-radius:16px;padding:18px 20px}
+.tech-details summary{cursor:pointer;list-style:none;font-weight:850;display:flex;justify-content:space-between;color:#245bd6}
+.tech-details summary::-webkit-details-marker{display:none}
+.tech-detail-content{padding-top:12px;color:#59636d}
+.usecase-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:25px}
+.usecase{border-radius:18px;background:#fffdf8;border:1px solid var(--line);padding:14px;transition:transform .3s}
+.usecase:hover{transform:translateY(-7px)}
+.usecase-art{height:170px;border-radius:12px;display:grid;place-items:center;font-size:4rem;color:#fff;background:linear-gradient(135deg,#245bd6,#142d64)}
+.event-art{background:linear-gradient(135deg,#ef7845,#a93f28)}.office-art{background:linear-gradient(135deg,#263442,#667f93)}.museum-art{background:linear-gradient(135deg,#7d6cb2,#292b60)}
+.usecase h3{margin:14px 2px 5px}.usecase p{font-size:.85rem;color:var(--muted);margin:0 2px 5px}
+.business-band{display:flex;justify-content:space-between;align-items:center;gap:25px;padding:34px;border-radius:22px;background:#17202a;color:#fff}
+.business-band h2{max-width:580px}.business-band p{color:#c5ced8;margin:0;max-width:500px}
+.achievement-row{display:grid;grid-template-columns:1fr auto auto;gap:20px;align-items:center}
+.achievement-stamp{padding:18px 22px;background:#fffdf8;border:1px solid var(--line);border-radius:16px;display:grid;gap:4px;min-width:145px}
+.achievement-stamp strong{font-size:2.6rem;color:#245bd6;line-height:1}
+.achievement-stamp span{font-size:.72rem;color:var(--muted)}
+.download-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:25px}
+.download-card{display:grid;gap:8px;padding:24px;border:1px solid #245bd633;border-radius:18px;background:#fffdf8;text-decoration:none;transition:transform .3s,box-shadow .3s}
+.download-card:hover{transform:translateY(-6px);box-shadow:0 18px 40px #17202a12}
+.download-mark{display:grid;place-items:center;width:42px;height:42px;background:#ef7845;color:white;border-radius:10px;font-weight:900;font-size:.7rem}
+.download-card strong{font-size:1.15rem}.download-card small{color:var(--muted)}.download-card b{color:#245bd6;margin-top:8px}
+@media(max-width:900px){.hero-stage{grid-template-columns:1fr;min-height:0;padding:42px 0 75px}.hero-copy{text-align:center}.hero-copy .lead{margin-inline:auto}.hero-centerpiece{min-height:55vw}.experience-pin{padding:22px;grid-template-columns:1fr 1fr}.experience-robot-wrap img{width:100%}.steps-visual,.usecase-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.control-layout{grid-template-columns:1fr}.achievement-row{grid-template-columns:1fr 1fr}.achievement-row>div:first-child{grid-column:1/-1}}
+@media(max-width:620px){.hero-stage{padding-top:30px}.hero-copy h1{font-size:clamp(3rem,13vw,4.2rem)}.hero-centerpiece{min-height:78vw}.hero-centerpiece .hero-image{width:95%}.experience{height:230vh}.experience-pin{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto auto;padding:18px 16px}.experience-robot-wrap{grid-column:1;grid-row:2;height:42vh;min-height:250px}.experience-robot-wrap img{max-height:42vh;width:95%}.experience-ring{width:70vw}.experience-copy{grid-column:1;grid-row:3;text-align:center;margin:auto}.experience-copy h2{font-size:2.5rem}.experience-copy p{font-size:.92rem;margin:0 auto}.experience-progress{grid-row:4}.experience-hint{display:none}.steps-visual,.hardware-gallery,.usecase-grid,.download-cards{grid-template-columns:1fr}.step-card{min-height:0}.step-icon{margin:10px 0}.mini-pipeline{gap:8px;font-size:.58rem}.hardware-gallery img{height:auto;max-height:280px}.business-band{display:grid;padding:23px}.achievement-row{grid-template-columns:1fr 1fr}.achievement-stamp{min-width:0;padding:14px}.achievement-stamp strong{font-size:2.1rem}}
+@media(prefers-reduced-motion:reduce){.experience-robot-wrap img{transition:none!important}}
+
 </style>
 </head>
 <body><div class="wrap">
 <header><div class="brand">HAZALKOUM <span>ROBOTICS</span><small>EXPRESSIVE HUMAN–ROBOT INTERACTION</small></div><nav class="nav" aria-label="Main navigation"><a href="#product">Product</a><a href="#technology">Technology</a><a href="#control">Control Center</a><a href="#benchmark">Benchmark</a><a href="#markets">Markets</a><a href="#business">Business</a><a href="#team">Team</a></nav></header>
 <main>
-<section class="hero hero-stage" id="product" style="border:0"><div class="hero-copy"><div class="eyebrow">A new way to meet, learn and interact</div><h1>Meet <span>Hazalkoum.</span><br>Interaction with a face.</h1><p class="lead">Not just an AI voice. A face that listens, responds and expresses — in Egyptian Arabic and English.</p><div class="actions"><a class="btn" href="#technology">Get to know me ↓</a><a class="btn secondary" href="#control">See how I work</a></div><p class="hero-note">Scroll down and meet the technology behind the expressions.</p></div><div class="hero-centerpiece"><div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div><img id="heroBot" class="hero-image zoomable" src="IMG-20261212-WA0012.jpg" alt="Hazalkoum expressive robotic face"><span class="hero-status"><i></i> READY TO INTERACT</span></div><div class="hero-bottom"><span>SCROLL TO EXPLORE</span><span class="scroll-line"></span><span>01 — 09</span></div></section>
+<section class="hero hero-stage" id="product" style="border:0">
+ <div class="hero-copy"><div class="eyebrow">HAZALKOUM ROBOTICS · MEET THE FUTURE OF INTERACTION</div><h1>Meet <span>Hazalkoum.</span></h1><p class="lead">A friendly robotic face that listens, talks and expresses — bringing AI into the real world.</p><div class="actions"><a class="btn" href="#experience">Meet Hazalkoum ↓</a><a class="btn secondary" href="#use-cases">Who is it for?</a></div></div>
+ <div class="hero-centerpiece"><div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div><img id="heroBot" class="hero-image zoomable" src="IMG-20261212-WA0012.jpg" alt="Hazalkoum expressive robotic face"><span class="hero-status"><i></i> READY TO INTERACT</span></div>
+ <div class="hero-bottom"><span>SCROLL TO MEET ME</span><span class="scroll-line"></span><span>01 / 04</span></div>
+</section>
 
-<section id="technology"><div class="kicker">01 / Product & engineering</div><h2>Built to listen, understand and respond.</h2><p class="sub">Hazalkoum combines conversational software with a physical face: spoken input becomes a response, and that response is expressed through speech and coordinated movement.</p><div class="grid"><article class="card"><span class="label">Conversation</span><h3>Egyptian Arabic & English</h3><p>Speech recognition and conversational AI designed for bilingual interaction, including Egyptian Arabic.</p></article><article class="card"><span class="label">Expression</span><h3>Emotion-aware movement</h3><p>Text-based emotion analysis informs facial expression choices and response style.</p></article><article class="card"><span class="label">Speech</span><h3>Natural spoken replies</h3><p>Text-to-speech generates audio, with mouth movement coordinated to the playback signal.</p></article><article class="card"><span class="label">Perception</span><h3>Camera-based face tracking</h3><p>OpenCV-based camera processing can detect a person's face and guide the robot's gaze in experimental tracking workflows.</p></article><article class="card"><span class="label">Deployment</span><h3>Cloud or local AI</h3><p>Gemini cloud AI and local model options provide different trade-offs for connectivity, privacy and runtime resources.</p></article><article class="card"><span class="label">Customization</span><h3>Made for the setting</h3><p>Robot name, personality, response style, knowledge, appearance and functions can be configured for the intended activity.</p></article></div>
-<div class="arch"><div class="label">Core interaction pipeline</div><div class="flow" style="margin-top:12px"><div class="node"><b>Microphone</b><small>Audio input</small></div><div class="arrow">→</div><div class="node"><b>Silero VAD</b><small>Speech activity</small></div><div class="arrow">→</div><div class="node"><b>Speech Recognition</b><small>Whisper / EgypTalk</small></div><div class="arrow">→</div><div class="node"><b>Conversation Context</b><small>Memory & intent</small></div></div><div class="branches"><div class="node"><b>Gemini API</b><small>Cloud AI</small></div><div class="node"><b>Gemma 3 4B</b><small>Local AI via Ollama</small></div><div class="node"><b>Nile-Chat 12B</b><small>Local Egyptian Arabic model</small></div></div><div class="flow"><div class="node"><b>Response & Emotion Analysis</b><small>Text and expression intent</small></div><div class="arrow">→</div><div class="node"><b>VoiceTut-TTS</b><small>Speech synthesis</small></div><div class="arrow">→</div><div class="node"><b>Audio & Mouth Motion</b><small>Playback synchronization</small></div><div class="arrow">→</div><div class="node"><b>Arduino Nano</b><small>10 servo motors</small></div></div><div class="branches"><div class="node"><b>Camera → OpenCV</b><small>Face tracking → gaze / eye movement</small></div><div class="node"><b>Emotion Analysis</b><small>Text-based expression control</small></div><div class="node"><b>Music Playback</b><small>Experimental vocal-focus analysis → mouth motion</small></div></div><p class="arch-note">ASR engines are selectable alternatives. The three AI engines are selectable modes in the current control interface. Music-related mouth movement is experimental and should not be interpreted as validated singing or phoneme-level lip synchronization.</p></div></section>
+<section class="experience" id="experience" aria-label="Meet Hazalkoum">
+ <div class="experience-pin">
+  <div class="experience-top"><span>MEET HAZALKOUM</span><span id="storyCount">01 — 04</span></div>
+  <div class="experience-robot-wrap"><div class="experience-ring"></div><img id="storyRobot" src="IMG-20261212-WA0012.jpg" alt="Hazalkoum robotic face"></div>
+  <div class="experience-copy"><span class="kicker" id="storyKicker">MORE THAN A CHATBOT</span><h2 id="storyTitle">AI with a face.</h2><p id="storyText">Hazalkoum turns conversations into a physical, expressive experience.</p></div>
+  <div class="experience-progress"><span id="experienceProgress"></span></div>
+  <div class="experience-hint">KEEP SCROLLING <span>↓</span></div>
+ </div>
+</section>\n<section id="technology"><div class="kicker">HOW IT WORKS</div><h2>From hello to expression.</h2><p class="sub">Four simple steps. One natural interaction.</p><div class="steps-visual">
+ <article class="step-card"><span>01</span><div class="step-icon">◖</div><h3>Listen</h3><p>It hears your voice in Egyptian Arabic or English.</p></article>
+ <article class="step-card"><span>02</span><div class="step-icon">✳</div><h3>Understand</h3><p>AI understands what you mean and the emotion in your words.</p></article>
+ <article class="step-card"><span>03</span><div class="step-icon">◉</div><h3>Respond</h3><p>It answers naturally with a generated voice.</p></article>
+ <article class="step-card"><span>04</span><div class="step-icon">☺</div><h3>Express</h3><p>Its eyes, eyebrows and mouth move with the conversation.</p></article>
+ </div><div class="mini-pipeline"><span>VOICE</span><b>→</b><span>AI</span><b>→</b><span>VOICE + MOVEMENT</span></div></section>
 
-<section id="control"><div class="kicker">02 / Operator interface</div><h2>Hazalkoum Control Center</h2><p class="sub">A desktop control interface for configuring the interaction, monitoring the conversation and observing the robot's response pipeline.</p><div class="gui reveal"><img class="zoomable" src="IMG-20261223-WA0010.jpg" alt="Hazalkoum Control Center interface" loading="lazy"><p class="gui-caption">Control Center — a live view of listening, conversation, expressions and system performance.</p></div><div class="gui-grid"><div><h3>Speech & AI configuration</h3><ul class="plain-list"><li>Live conversation transcript with Egyptian Arabic and English support.</li><li>Selectable speech recognition: Faster-Whisper and EgypTalk-ASR-v2.</li><li>Selectable AI engines: Gemini (cloud), Gemma 3 4B (local), and Nile-Chat 12B (local).</li><li>Local model controls: GPU layers, CPU threads, temperature, context length, maximum output tokens and performance modes.</li><li>Conversation memory and clear-memory controls.</li></ul></div><div><h3>Interaction & monitoring</h3><ul class="plain-list"><li>Configurable robot name, personality and response style.</li><li>Camera face tracking, sensitivity adjustment and calibration.</li><li>Emotion and expression monitor, plus speech activity detection.</li><li>Performance timing for STT, AI, TTS, audio playback and total response.</li><li>Experimental music synchronization and vocal-focused mouth movement.</li><li>Spotify search through recognized voice commands.</li></ul></div></div></section>
+<section id="control"><div class="kicker">BEHIND THE EXPERIENCE</div><div class="control-layout"><div><h2>One simple control center.</h2><p class="sub">The team can change the AI engine, voice recognition, personality and expressions from one desktop interface.</p><ul class="plain-list"><li>Choose cloud or local AI.</li><li>Switch between Arabic and multilingual speech engines.</li><li>Adjust personality and response style.</li><li>Monitor conversations, expressions and performance.</li></ul></div><figure class="control-shot"><img class="zoomable" src="IMG-20261223-WA0010.jpg" alt="Hazalkoum Control Center dashboard" loading="lazy"><figcaption>Hazalkoum Control Center</figcaption></figure></div></section>
 
-<section id="hardware"><div class="kicker">03 / Hardware & mechanical design</div><p class="sub hardware-intro">Think of it like a small team: microphones are the ears, AI is the brain, speakers are the voice, and servos are the muscles.</p><h2>A physical platform, not just a screen.</h2><p class="sub">The current assembly uses a custom mechanical structure and embedded servo control. The blue face is one possible product direction; future versions can be redesigned for different audiences and environments.</p><div class="photo-grid visual-gallery"><figure class="photo"><img class="zoomable" src="IMG-20261212-WA0012.jpg" alt="Hazalkoum expressive robotic face design concept" loading="lazy"><figcaption class="caption">01 — The expressive face concept. The look can be customized for different environments.</figcaption></figure><figure class="photo"><img class="zoomable" src="IMG-20261212-WA0013.jpg" alt="CAD mechanical design of the robotic face" loading="lazy"><figcaption class="caption">02 — Mechanical design: the internal structure that turns digital commands into movement.</figcaption></figure><figure class="photo"><img class="zoomable" src="IMG-20261212-WA0014.jpg" alt="Audio waveform and mouth movement sequence" loading="lazy"><figcaption class="caption">03 — Voice becomes movement: audio analysis helps coordinate mouth motion.</figcaption></figure><figure class="photo"><img class="zoomable" src="IMG-20261212-WA0015.jpg" alt="Robotic face processing pipeline and servo mapping visual" loading="lazy"><figcaption class="caption">04 — From software to hardware: processing, expression and servo control.</figcaption></figure></div><div class="grid two"><article class="card"><span class="label">Electronics</span><h3>Control hardware</h3><ul class="feature-list"><li>Arduino Nano.</li><li>10 servo motors.</li><li>Custom soldered control PCB.</li><li>CPU and GPU processing on the host computer.</li></ul></article><article class="card"><span class="label">Mechanical assembly</span><h3>Facial mechanisms</h3><ul class="feature-list"><li>Custom 3D-printed mechanical structure.</li><li>Eye and eyelid mechanisms.</li><li>Eyebrow movement.</li><li>Jaw and mouth mechanisms.</li><li>Microphone, speakers and camera.</li></ul></article></div></section>
+<section id="hardware"><div class="kicker">MADE REAL</div><h2>A face powered by moving parts.</h2><p class="sub">A custom 3D-printed structure, electronics and 10 servo motors bring the expressions to life.</p><div class="hardware-gallery"><figure><img class="zoomable" src="IMG-20261212-WA0013.jpg" alt="Hazalkoum CAD mechanical design" loading="lazy"><figcaption>Inside the design</figcaption></figure><figure><img class="zoomable" src="IMG-20261212-WA0015.jpg" alt="Servo mapping and facial movement" loading="lazy"><figcaption>10 motors. One expressive face.</figcaption></figure><figure><img class="zoomable" src="IMG-20261212-WA0014.jpg" alt="Audio waveform to mouth movement" loading="lazy"><figcaption>Voice drives mouth movement</figcaption></figure></div></section>
 
-<section id="benchmark"><div class="kicker">04 / Preliminary evaluation</div><div class="visual-strip"><img class="zoomable" src="IMG-20261212-WA0014.jpg" alt="Audio waveform analysis visual" loading="lazy"><div><strong>It does more than speak.</strong><p class="sub">The system analyzes generated audio and uses the signal to drive smoother mouth movement. It is audio-level synchronization, not phoneme-perfect lip reading.</p></div></div><h2>Speech recognition benchmark</h2><p class="sub">An early comparison of two speech recognition engines on the team's Egyptian Arabic recordings.</p><div class="table-wrap"><table><thead><tr><th>Model</th><th>Egyptian Arabic WER</th></tr></thead><tbody><tr><td>EgypTalk-ASR-v2</td><td>27.91%</td></tr><tr><td>Faster-Whisper Large-v3-Turbo</td><td>37.21%</td></tr></tbody></table></div><div class="callout">EgypTalk achieved approximately 6.4× faster median Egyptian Arabic inference in the team's preliminary test. Whisper performed better on mixed Arabic-English and English recordings.</div><p class="caption">Evaluation used only 12 recordings. These results are preliminary and are not a comprehensive industry benchmark or statistically conclusive model ranking.</p></section>
+<section id="benchmark" class="tech-details"><details><summary>For the technically curious <span>＋</span></summary><div class="tech-detail-content"><p>Built with Silero VAD, Faster-Whisper Large-v3-Turbo, EgypTalk-ASR-v2, Gemini API and local LLM options, VoiceTut-TTS, Python, OpenCV, Arduino Nano and 10 servo motors.</p><div class="table-wrap"><table><thead><tr><th>ASR engine</th><th>Egyptian Arabic WER</th></tr></thead><tbody><tr><td>EgypTalk-ASR-v2</td><td>27.91%</td></tr><tr><td>Faster-Whisper Large-v3-Turbo</td><td>37.21%</td></tr></tbody></table></div><p class="caption">Preliminary team test on 12 recordings. Results are not a general performance guarantee.</p></div></details></section>
 
-<section id="markets"><div class="kicker">05 / Market opportunity</div><h2>Where Hazalkoum can make a difference.</h2><p class="sub">Many public-facing services rely on screens or conventional voice interfaces. Hazalkoum explores a more engaging physical interaction model, with local-language conversation and configurable behavior.</p><div class="table-wrap"><table class="market-table"><thead><tr><th>Potential customers</th><th>Proposed application</th></tr></thead><tbody><tr><td>Schools & educational centers</td><td>Interactive learning assistant and classroom demonstrations.</td></tr><tr><td>Companies & banks</td><td>Reception, visitor guidance and routine customer inquiries.</td></tr><tr><td>Museums & exhibitions</td><td>Interactive visitor guide and event engagement.</td></tr><tr><td>Shopping malls & hotels</td><td>Welcome visitors, provide directions and answer common questions.</td></tr><tr><td>Universities & research centers</td><td>Human–robot interaction and robotics research platform.</td></tr><tr><td>Speech therapy centers</td><td>Potential supervised communication exercises, subject to specialist validation.</td></tr></tbody></table></div><div class="callout">Initial commercial focus: educational institutions, exhibitions and corporate reception services. These are target segments, not confirmed customers or deployments.</div></section>
+<section id="use-cases"><div class="kicker">WHERE HAZALKOUM BELONGS</div><h2>Who would want a face like this?</h2><p class="sub">Places where a warm welcome, clear answers and memorable interaction matter.</p><div class="usecase-grid">
+ <article class="usecase"><div class="usecase-art school-art">✳</div><h3>Schools & learning</h3><p>A learning companion that makes demonstrations and lessons more engaging.</p></article>
+ <article class="usecase"><div class="usecase-art event-art">◈</div><h3>Events & exhibitions</h3><p>A live guide that welcomes visitors and brings a booth or exhibition to life.</p></article>
+ <article class="usecase"><div class="usecase-art office-art">⌂</div><h3>Reception & hospitality</h3><p>A branded receptionist for directions, greetings and routine questions.</p></article>
+ <article class="usecase"><div class="usecase-art museum-art">◎</div><h3>Museums & attractions</h3><p>An interactive guide that helps visitors explore and discover.</p></article>
+ </div></section>
 
-<section id="business"><div class="kicker">06 / Commercial model</div><h2>Designed to be customized. Built to be supported.</h2><p class="sub">Hazalkoum Robotics is currently at the functional-prototype, pre-commercial stage. The following revenue streams are proposed and remain subject to customer, pricing and cost validation.</p><div class="grid"><article class="card"><span class="label">One-time</span><h3>Robotic unit sales</h3><p>Direct sales and installation of customized robotic units.</p></article><article class="card"><span class="label">Customization</span><h3>Design & integration</h3><p>Paid adaptation of physical appearance, brand colors, personality, knowledge and functionality.</p></article><article class="card"><span class="label">Events</span><h3>Short-term rentals</h3><p>Rental for exhibitions, conferences, launches and promotional activities.</p></article><article class="card"><span class="label">Recurring</span><h3>Support & maintenance</h3><p>Software updates, maintenance and technical support subscriptions.</p></article><article class="card"><span class="label">Future</span><h3>Software licensing</h3><p>Potential licensing of robotic control software and AI interaction systems.</p></article><article class="card"><span class="label">Validation</span><h3>Pilot deployments</h3><p>Next step: test real-world reliability, engagement, task completion, willingness to pay and unit economics.</p></article></div></section>
+<section id="business"><div class="business-band"><div><div class="kicker">BUILT AROUND YOUR BRAND</div><h2>One platform. Many personalities.</h2><p>Change the look, voice, knowledge and role to fit the place it serves.</p></div><a class="btn" href="#documents">Explore the business model ↓</a></div></section>
 
-<section id="achievements"><div class="kicker">07 / Progress</div><h2>What we have achieved.</h2><div class="grid"><article class="card"><h3>Functional robotic face</h3><p>Built and assembled a physical prototype with 10 servo motors and custom control electronics.</p></article><article class="card"><h3>AI and hardware integration</h3><p>Connected speech processing, conversational AI, speech synthesis and physical facial movement.</p></article><article class="card"><h3>Bilingual interaction</h3><p>Developed speech interaction paths for Egyptian Arabic and English.</p></article><article class="card"><h3>Cloud and local AI options</h3><p>Control interface includes Gemini and local model choices.</p></article><article class="card"><h3>Preliminary ASR evaluation</h3><p>Compared Egyptian Arabic recognition quality and inference speed across two engines.</p></article><article class="card"><h3>Third place</h3><p>Recognized at the Faculty Projects Exhibition, New Mansoura University.</p></article></div></section>
+<section id="achievements"><div class="achievement-row"><div><span class="kicker">OUR JOURNEY</span><h2>From university project to startup vision.</h2></div><div class="achievement-stamp"><strong>3rd</strong><span>Place · NMU Projects Exhibition</span></div><div class="achievement-stamp"><strong>10</strong><span>Servo motors in the prototype</span></div></div></section>
 
-<section id="documents"><div class="kicker">08 / Company documents</div><h2>Learn more about Hazalkoum Robotics.</h2><p class="sub">Download the current startup profile and proposed business model canvas.</p><div class="callout">Startup Profile and Business Model Canvas are available in the project documentation. Download links will be activated after the PDF files are added to the public project repository.</div></section>
+<section id="documents"><div class="kicker">WANT THE FULL PICTURE?</div><h2>Go beyond the experience.</h2><p class="sub">The website tells the story. The documents explain the business.</p><div class="download-cards"><a class="download-card" href="Hazalkoum_Business_Model_Canvas.pdf" download><span class="download-mark">PDF</span><strong>Business Model Canvas</strong><small>Customers · Value · Revenue · Costs</small><b>Download PDF ↓</b></a><a class="download-card" href="Hazalkoum_Robotics_Startup_Profile.pdf" download><span class="download-mark">PDF</span><strong>Startup Profile</strong><small>Product · Prototype · Commercial plan</small><b>Download PDF ↓</b></a></div></section>
 
-<section id="team"><div class="kicker">09 / Team</div><h2>Hazalkoum Robotics</h2><p class="sub">Developed by a student engineering team at New Mansoura University.</p><div class="team"><article class="card"><span class="label">Team members</span><p>Mohammed Ahmed<br>Mark Amgad<br>Mostafa Khaled<br>Omar Sameh</p></article><article class="card"><span class="label">Academic support</span><p>Project Supervisor: Dr. Hesham Elkady<br>Teaching Assistant: Eng. Osama Mohammed<br><br>Faculty of Computer Science & Engineering<br>New Mansoura University, Egypt</p></article></div></section>
+<section id="team"><div class="kicker">THE PEOPLE BEHIND IT</div><h2>Built by a team that believes interaction should feel human.</h2><div class="team"><article class="card"><span class="label">Founding team</span><p>Mohammed Ahmed<br>Mark Amgad<br>Mostafa Khaled<br>Omar Sameh</p></article><article class="card"><span class="label">Academic support</span><p>Dr. Hesham Elkady · Project Supervisor<br>Eng. Osama Mohammed · Teaching Assistant<br>New Mansoura University</p></article></div></section>
 </main>
-<footer class="footer"><div><strong>HAZALKOUM ROBOTICS</strong><br>Expressive human–robot interaction</div><div>Functional prototype · Pre-commercial stage<br>New Mansoura University, Egypt</div></footer>
+<footer class="footer"><div><strong>HAZALKOUM ROBOTICS</strong><br>AI that feels more human</div><div>Functional prototype · Pre-commercial stage<br>New Mansoura University, Egypt</div></footer>
 </div>
-<div class="scroll-buddy" id="scrollBuddy" aria-label="Hazalkoum companion"><img src="IMG-20261212-WA0012.jpg" alt=""><span class="buddy-mouth"></span></div><div class="buddy-bubble" id="buddyBubble">Hey! Keep scrolling — I’ll show you how I work.</div>
+
 <dialog id="imageViewer" aria-label="Expanded project image"><button class="close" type="button">Close ✕</button><img alt="Expanded Hazalkoum project visual"></dialog>
 
 <script>
 
-const buddy=document.getElementById('scrollBuddy');
-const bubble=document.getElementById('buddyBubble');
-const heroStage=document.querySelector('.hero-stage');
-const heroBot=document.getElementById('heroBot');
-const phrases={
- technology:"First, I listen and understand your words.",
- control:"This is my Control Center — my human operator's cockpit.",
- hardware:"These are the mechanisms that bring my expressions to life.",
- benchmark:"We test how accurately I understand Egyptian Arabic.",
- markets:"You can meet me in schools, exhibitions and reception spaces.",
- business:"I can be customized for different places and needs.",
- achievements:"A working prototype — and a team still improving it.",
- documents:"Want the technical and business details?",
- team:"That's the team building me. Thanks for stopping by!"
-};
-let scrollTick=false;
-function updateScrollCompanion(){
- const y=window.scrollY;
- const heroHeight=heroStage?heroStage.offsetHeight:600;
- const progress=Math.min(1,Math.max(0,y/Math.max(1,heroHeight)));
- if(heroBot){heroBot.style.transform='translateY('+(-progress*34)+'px) rotate('+(progress*7)+'deg) scale('+(1-progress*.13)+')'}
- const show=y>Math.max(260,heroHeight*.58);
- buddy.classList.toggle('on',show);
- const current=[...document.querySelectorAll('main section[id]')].filter(s=>s.getBoundingClientRect().top<window.innerHeight*.55).pop();
- if(current&&phrases[current.id]&&show){
-   bubble.textContent=phrases[current.id];
-   bubble.classList.add('on');
-   buddy.classList.add('talking');
- }else{bubble.classList.remove('on');buddy.classList.remove('talking')}
- scrollTick=false;
-}
-window.addEventListener('scroll',()=>{if(!scrollTick){requestAnimationFrame(updateScrollCompanion);scrollTick=true}},{passive:true});
-window.addEventListener('resize',updateScrollCompanion,{passive:true});
-updateScrollCompanion();
 
-const viewer=document.getElementById('imageViewer');
+const storyData=[
+ {k:"MORE THAN A CHATBOT",t:"AI with a face.",d:"Hazalkoum turns conversations into a physical, expressive experience."},
+ {k:"A NATURAL CONVERSATION",t:"It listens. It understands.",d:"Speak naturally in Egyptian Arabic or English. Hazalkoum listens and prepares a response."},
+ {k:"A FACE THAT RESPONDS",t:"It speaks with expression.",d:"Its voice and facial movements make each interaction feel more personal."},
+ {k:"MADE FOR REAL PLACES",t:"A new way to welcome people.",d:"From classrooms to exhibitions and reception areas — built around the people it serves."}
+];
+const storySection=document.getElementById('experience');
+const storyRobot=document.getElementById('storyRobot');
+const heroRobot=document.getElementById('heroBot');
+let storyFrame=false;
+function updateStory(){
+ const r=storySection.getBoundingClientRect();
+ const span=Math.max(1,storySection.offsetHeight-window.innerHeight);
+ const p=Math.min(1,Math.max(0,-r.top/span));
+ const idx=Math.min(3,Math.floor(p*4));
+ const item=storyData[idx];
+ document.getElementById('storyKicker').textContent=item.k;
+ document.getElementById('storyTitle').textContent=item.t;
+ document.getElementById('storyText').textContent=item.d;
+ document.getElementById('storyCount').textContent='0'+(idx+1)+' — 04';
+ document.getElementById('experienceProgress').style.width=(p*100)+'%';
+ const angle=-16+idx*11+(p*8);
+ const scale=1.05-p*.22;
+ const y=(p-.5)*-34;
+ storyRobot.style.transform='translate3d(0,'+y+'px,0) rotateY('+angle+'deg) rotateZ('+(p*3-1.5)+'deg) scale('+scale+')';
+ if(heroRobot){const hp=Math.min(1,Math.max(0,window.scrollY/Math.max(1,window.innerHeight)));heroRobot.style.transform='translateY('+(-hp*28)+'px) rotateZ('+(hp*4)+'deg)'}
+ storyFrame=false;
+}
+window.addEventListener('scroll',()=>{if(!storyFrame){requestAnimationFrame(updateStory);storyFrame=true}},{passive:true});
+window.addEventListener('resize',updateStory,{passive:true});updateStory();
+\nconst viewer=document.getElementById('imageViewer');
 const viewerImage=viewer.querySelector('img');
 document.querySelectorAll('.zoomable').forEach(img=>{img.addEventListener('click',()=>{viewerImage.src=img.src;viewerImage.alt=img.alt;viewer.showModal()})});
 viewer.querySelector('.close').addEventListener('click',()=>viewer.close());
