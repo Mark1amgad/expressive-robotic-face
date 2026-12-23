@@ -20,6 +20,38 @@ section{padding:53px 0;border-top:1px solid #ffffff18}.section-head{display:flex
 dialog{padding:0;border:1px solid var(--line);background:#101719;max-width:95vw;max-height:95vh}dialog img{max-width:92vw;max-height:88vh;display:block}dialog::backdrop{background:#000d}button.close{display:block;margin:8px 10px 8px auto;background:transparent;color:var(--ink);border:1px solid var(--line);padding:6px 12px;cursor:pointer}
 @media(max-width:850px){header{align-items:flex-start;flex-direction:column}.nav{justify-content:flex-start}.hero{grid-template-columns:1fr;padding-top:45px}.grid{grid-template-columns:repeat(2,1fr)}.statline{grid-template-columns:1fr}.stat{border-right:0;border-bottom:1px solid var(--line)}.stat:last-child{border:0}.branches{grid-template-columns:1fr}.arrow{display:none}}
 @media(max-width:600px){.grid,.grid.two,.photo-grid,.gui-grid,.list-columns,.team{grid-template-columns:1fr}.hero{gap:27px}.hero-image{aspect-ratio:1.25}.flow{display:grid;grid-template-columns:1fr 1fr}.node{min-width:0}.section-head{display:block}.nav{gap:11px}.nav a{font-size:.74rem}}
+
+/* Hazalkoum visual refresh — warm editorial / industrial robotics */
+:root{--bg:#f2f0e9;--panel:#fffefa;--panel2:#e7e5dc;--ink:#171b1d;--muted:#626b6d;--teal:#2456d8;--gold:#ef6a3a;--line:#171b1d20;--good:#2456d8;--max:1200px}
+body{background:var(--bg);color:var(--ink);font-family:Inter,Arial,sans-serif}
+header{background:#f2f0e9ed;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
+.brand span{color:var(--teal)}.brand small{color:var(--muted)}
+.nav a{color:#50595b;transition:color .2s ease}.nav a:hover{color:var(--teal)}
+.hero{min-height:660px;padding:72px 0 64px;position:relative}
+.hero:before{content:"";position:absolute;z-index:-1;right:-8vw;top:40px;width:44vw;height:44vw;max-width:600px;max-height:600px;border:1px solid #2456d825;border-radius:50%;box-shadow:0 0 0 38px #2456d808,0 0 0 76px #2456d805;animation:orbit 22s linear infinite}
+@keyframes orbit{to{transform:rotate(360deg)}}
+h1{font-weight:820;letter-spacing:-.07em}.hero h1 span{color:var(--teal)}
+.hero-image{border:0;box-shadow:18px 18px 0 var(--gold);transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}.hero-image:hover{transform:translate(-5px,-5px);box-shadow:25px 25px 0 var(--gold)}
+.hero-note{border-left-color:var(--gold);color:#4d5658}.lead{color:#4d5658}
+.btn{background:var(--teal);border-color:var(--teal);color:white;transition:transform .2s,background .2s}.btn:hover{transform:translateY(-3px);background:#173fae}.btn.secondary{border-color:#171b1d50;color:var(--ink)}.btn.secondary:hover{background:var(--ink);color:white}
+section{border-top:1px solid var(--line);padding:62px 0}
+.card,.gui,.arch,.photo{background:var(--panel);border:1px solid var(--line);border-radius:3px;box-shadow:0 5px 20px #18232608;transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease}
+.card:hover{transform:translateY(-5px);box-shadow:0 15px 35px #18232612;border-color:#2456d855}
+.card p,.sub,.caption,.plain-list,.arch-note{color:var(--muted)}
+.label,.kicker,.eyebrow{color:var(--teal)}
+.node{background:#f0f1f4;border:1px solid #2456d840;color:var(--ink);border-radius:3px}
+.node small{color:var(--muted)}.branches .node{border-color:#ef6a3a70}
+.arch{background:#fffefa}.statline{border-color:var(--line)}.stat{border-color:var(--line)}.stat strong{color:var(--teal)}.stat span{color:var(--muted)}
+table{background:var(--panel)}th{color:var(--teal)}td{border-color:var(--line)}
+.callout{background:#2456d80b;border-left-color:var(--gold);color:var(--muted)}
+.gui img{transition:transform .35s ease}.gui img:hover{transform:scale(1.008)}
+.download{background:var(--panel);color:var(--ink)}.download:hover{border-color:var(--teal)}
+.footer{border-color:var(--line)}.footer strong{color:var(--ink)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.75,.2,1)}.reveal.visible{opacity:1;transform:none}
+.card:nth-child(2),.photo:nth-child(2){transition-delay:.06s}.card:nth-child(3){transition-delay:.1s}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+@media(max-width:850px){.hero{min-height:0}.hero:before{width:70vw;height:70vw;right:-25vw;top:80px}}
+
 </style>
 </head>
 <body><div class="wrap">
@@ -44,9 +76,19 @@ dialog{padding:0;border:1px solid var(--line);background:#101719;max-width:95vw;
 
 <section id="documents"><div class="kicker">08 / Company documents</div><h2>Learn more about Hazalkoum Robotics.</h2><p class="sub">Download the current startup profile and proposed business model canvas.</p><div class="callout">Startup Profile and Business Model Canvas are available in the project documentation. Download links will be activated after the PDF files are added to the public project repository.</div></section>
 
-<section id="team"><div class="kicker">09 / Team</div><h2>Hazalkoum Robotics</h2><p class="sub">Developed by a student engineering team at New Mansoura University.</p><div class="team"><article class="card"><span class="label">Team members</span><p>Mohammed Ahmed<br>Mark Amgad<br>Mostafa Tantawy<br>Omar Sameh</p></article><article class="card"><span class="label">Academic support</span><p>Project Supervisor: Dr. Hesham Elkady<br>Teaching Assistant: Eng. Osama Mohammed<br><br>Faculty of Computer Science & Engineering<br>New Mansoura University, Egypt</p></article></div></section>
+<section id="team"><div class="kicker">09 / Team</div><h2>Hazalkoum Robotics</h2><p class="sub">Developed by a student engineering team at New Mansoura University.</p><div class="team"><article class="card"><span class="label">Team members</span><p>Mohammed Ahmed<br>Mark Amgad<br>Mostafa Khaled<br>Omar Sameh</p></article><article class="card"><span class="label">Academic support</span><p>Project Supervisor: Dr. Hesham Elkady<br>Teaching Assistant: Eng. Osama Mohammed<br><br>Faculty of Computer Science & Engineering<br>New Mansoura University, Egypt</p></article></div></section>
 </main>
 <footer class="footer"><div><strong>HAZALKOUM ROBOTICS</strong><br>Expressive human–robot interaction</div><div>Functional prototype · Pre-commercial stage<br>New Mansoura University, Egypt</div></footer>
 </div>
 
-</body></html>
+<script>
+const revealTargets=document.querySelectorAll('section,.card,.photo,.gui,.arch');
+revealTargets.forEach(el=>el.classList.add('reveal'));
+if('IntersectionObserver' in window){
+ const io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');io.unobserve(entry.target)}}),{threshold:.08,rootMargin:'0px 0px -35px 0px'});
+ revealTargets.forEach(el=>io.observe(el));
+}else{revealTargets.forEach(el=>el.classList.add('visible'))}
+const navLinks=[...document.querySelectorAll('.nav a')];
+const sections=navLinks.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+if('IntersectionObserver' in window){const navObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-25% 0px -65% 0px'});sections.forEach(s=>navObserver.observe(s))}
+</script></body></html>
