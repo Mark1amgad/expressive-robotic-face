@@ -146,12 +146,45 @@ header{flex-wrap:wrap}
 }
 @media(prefers-reduced-motion:reduce){.hero:before{animation:none}}
 
+
+/* Scroll companion experience */
+.hero-stage{min-height:min(850px,calc(100svh - 76px));display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;position:relative;overflow:visible;padding:55px 0 95px}
+.hero-copy{position:relative;z-index:2}
+.hero-centerpiece{position:relative;display:grid;place-items:center;min-height:520px;isolation:isolate}
+.hero-centerpiece:before{content:"";position:absolute;width:min(42vw,490px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#245bd622 0,#245bd60c 48%,transparent 70%);z-index:-2}
+.hero-centerpiece .hero-image{width:min(100%,520px);aspect-ratio:1;object-fit:contain;border:0;border-radius:0;box-shadow:none;filter:drop-shadow(0 24px 25px #17202a20);will-change:transform;transition:filter .35s}
+.hero-centerpiece .hero-image:hover{transform:none;box-shadow:none;filter:drop-shadow(0 30px 30px #17202a30)}
+.hero-orbit{position:absolute;width:min(44vw,530px);aspect-ratio:1;border:1px solid #245bd633;border-radius:50%;pointer-events:none}
+.orbit-one{animation:slowOrbit 24s linear infinite}.orbit-two{width:min(51vw,610px);border-style:dashed;border-color:#f0784355;animation:slowOrbit 38s linear infinite reverse}
+@keyframes slowOrbit{to{transform:rotate(360deg)}}
+.hero-status{position:absolute;bottom:7%;left:50%;transform:translateX(-50%);white-space:nowrap;border:1px solid #245bd633;background:#fffdf0eF;border-radius:99px;padding:8px 14px;font-size:.66rem;font-weight:850;letter-spacing:.12em;color:#245bd6;box-shadow:0 8px 30px #17202a10}
+.hero-status i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#45b783;margin-right:7px;box-shadow:0 0 0 4px #45b78320}
+.hero-bottom{position:absolute;bottom:20px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:13px;color:#68717b;font-size:.65rem;letter-spacing:.16em;font-weight:800}
+.scroll-line{height:1px;width:75px;background:linear-gradient(90deg,#245bd6,transparent)}
+/* Small persistent companion appears after the intro */
+.scroll-buddy{position:fixed;z-index:20;right:22px;bottom:22px;width:104px;height:104px;border-radius:50%;display:grid;place-items:center;background:#fffdf8;border:1px solid #245bd655;box-shadow:0 12px 40px #17202a24;opacity:0;transform:translateY(24px) scale(.72);pointer-events:none;transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.scroll-buddy.on{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
+.scroll-buddy img{width:88%;height:88%;object-fit:contain;border-radius:50%}
+.scroll-buddy .buddy-mouth{position:absolute;left:50%;bottom:22%;transform:translateX(-50%);width:17px;height:4px;border-radius:50%;background:#17202a;opacity:.85}
+.scroll-buddy.talking .buddy-mouth{animation:buddyTalk .19s ease-in-out infinite alternate}
+@keyframes buddyTalk{from{height:3px;width:13px}to{height:11px;width:20px}}
+.scroll-buddy:after{content:"";position:absolute;inset:-5px;border:2px solid #245bd6;border-radius:50%;opacity:.45;animation:buddyPulse 2s ease-out infinite}
+@keyframes buddyPulse{0%{transform:scale(.94);opacity:.5}100%{transform:scale(1.18);opacity:0}}
+.buddy-bubble{position:fixed;z-index:19;right:138px;bottom:48px;max-width:min(260px,55vw);background:#17202a;color:#fff;border-radius:14px 14px 4px 14px;padding:10px 14px;font-size:.78rem;box-shadow:0 10px 30px #17202a25;opacity:0;transform:translateY(8px);transition:.3s;pointer-events:none}
+.buddy-bubble.on{opacity:1;transform:none}
+.section-intro{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.section-intro:before{content:"";width:28px;height:2px;background:var(--gold);flex:none}
+section:not(.hero){scroll-margin-top:90px}
+@media(max-width:900px){.hero-stage{grid-template-columns:1fr;min-height:0;padding:46px 0 78px;gap:0}.hero-copy{text-align:center}.hero-copy .lead{margin-inline:auto}.hero-copy .hero-note{display:none}.hero-copy .actions{justify-content:center}.hero-centerpiece{min-height:clamp(310px,72vw,510px);margin-top:10px}.hero-centerpiece .hero-image{width:min(90%,480px)}.hero-orbit{width:min(70vw,500px)}.orbit-two{width:min(82vw,580px)}.hero-status{bottom:2%}}
+@media(max-width:620px){.hero-stage{padding-top:35px}.hero-copy h1{font-size:clamp(2.5rem,12vw,4rem)}.hero-centerpiece{min-height:clamp(280px,88vw,390px)}.hero-bottom{bottom:14px}.scroll-buddy{width:76px;height:76px;right:12px;bottom:14px}.scroll-buddy .buddy-mouth{bottom:21%;width:13px}.buddy-bubble{right:98px;bottom:28px;font-size:.72rem;max-width:58vw}.hero-status{font-size:.58rem}.hero-centerpiece:before{width:75vw}}
+@media(prefers-reduced-motion:reduce){.hero-orbit,.scroll-buddy:after,.scroll-buddy.talking .buddy-mouth{animation:none!important}}
+
 </style>
 </head>
 <body><div class="wrap">
 <header><div class="brand">HAZALKOUM <span>ROBOTICS</span><small>EXPRESSIVE HUMAN–ROBOT INTERACTION</small></div><nav class="nav" aria-label="Main navigation"><a href="#product">Product</a><a href="#technology">Technology</a><a href="#control">Control Center</a><a href="#benchmark">Benchmark</a><a href="#markets">Markets</a><a href="#business">Business</a><a href="#team">Team</a></nav></header>
 <main>
-<section class="hero" id="product" style="border:0"><div><div class="eyebrow">A new way to meet, learn and interact</div><h1>Meet <span>Hazalkoum.</span><br>Interaction with a face.</h1><p class="lead">A customizable, AI-powered robotic face designed to make human–robot interaction more natural, expressive and personal — in Egyptian Arabic and English.</p><p class="hero-note">The blue face is our first design, not a fixed product. Appearance, colors, personality, knowledge and functions can be adapted to each client, brand and use case.</p><div class="actions"><a class="btn" href="#technology">Explore the product</a><a class="btn secondary" href="#markets">Potential applications</a></div><div class="statline"><div class="stat"><strong>10</strong><span>Servo motors</span></div><div class="stat"><strong>3rd Place</strong><span>NMU Faculty Projects Exhibition</span></div><div class="stat"><strong>Prototype</strong><span>Functional · Pre-commercial</span></div></div></div><div class="hero-visual"><img class="hero-image zoomable" src="IMG-20261120-WA0005.jpg" alt="Hazalkoum robotic face prototype"><span class="image-tag">THE PHYSICAL PROTOTYPE</span><p class="caption">A real working prototype — designed to make AI interaction feel more human.</p></div></section>
+<section class="hero hero-stage" id="product" style="border:0"><div class="hero-copy"><div class="eyebrow">A new way to meet, learn and interact</div><h1>Meet <span>Hazalkoum.</span><br>Interaction with a face.</h1><p class="lead">Not just an AI voice. A face that listens, responds and expresses — in Egyptian Arabic and English.</p><div class="actions"><a class="btn" href="#technology">Get to know me ↓</a><a class="btn secondary" href="#control">See how I work</a></div><p class="hero-note">Scroll down and meet the technology behind the expressions.</p></div><div class="hero-centerpiece"><div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div><img id="heroBot" class="hero-image zoomable" src="IMG-20261212-WA0012.jpg" alt="Hazalkoum expressive robotic face"><span class="hero-status"><i></i> READY TO INTERACT</span></div><div class="hero-bottom"><span>SCROLL TO EXPLORE</span><span class="scroll-line"></span><span>01 — 09</span></div></section>
 
 <section id="technology"><div class="kicker">01 / Product & engineering</div><h2>Built to listen, understand and respond.</h2><p class="sub">Hazalkoum combines conversational software with a physical face: spoken input becomes a response, and that response is expressed through speech and coordinated movement.</p><div class="grid"><article class="card"><span class="label">Conversation</span><h3>Egyptian Arabic & English</h3><p>Speech recognition and conversational AI designed for bilingual interaction, including Egyptian Arabic.</p></article><article class="card"><span class="label">Expression</span><h3>Emotion-aware movement</h3><p>Text-based emotion analysis informs facial expression choices and response style.</p></article><article class="card"><span class="label">Speech</span><h3>Natural spoken replies</h3><p>Text-to-speech generates audio, with mouth movement coordinated to the playback signal.</p></article><article class="card"><span class="label">Perception</span><h3>Camera-based face tracking</h3><p>OpenCV-based camera processing can detect a person's face and guide the robot's gaze in experimental tracking workflows.</p></article><article class="card"><span class="label">Deployment</span><h3>Cloud or local AI</h3><p>Gemini cloud AI and local model options provide different trade-offs for connectivity, privacy and runtime resources.</p></article><article class="card"><span class="label">Customization</span><h3>Made for the setting</h3><p>Robot name, personality, response style, knowledge, appearance and functions can be configured for the intended activity.</p></article></div>
 <div class="arch"><div class="label">Core interaction pipeline</div><div class="flow" style="margin-top:12px"><div class="node"><b>Microphone</b><small>Audio input</small></div><div class="arrow">→</div><div class="node"><b>Silero VAD</b><small>Speech activity</small></div><div class="arrow">→</div><div class="node"><b>Speech Recognition</b><small>Whisper / EgypTalk</small></div><div class="arrow">→</div><div class="node"><b>Conversation Context</b><small>Memory & intent</small></div></div><div class="branches"><div class="node"><b>Gemini API</b><small>Cloud AI</small></div><div class="node"><b>Gemma 3 4B</b><small>Local AI via Ollama</small></div><div class="node"><b>Nile-Chat 12B</b><small>Local Egyptian Arabic model</small></div></div><div class="flow"><div class="node"><b>Response & Emotion Analysis</b><small>Text and expression intent</small></div><div class="arrow">→</div><div class="node"><b>VoiceTut-TTS</b><small>Speech synthesis</small></div><div class="arrow">→</div><div class="node"><b>Audio & Mouth Motion</b><small>Playback synchronization</small></div><div class="arrow">→</div><div class="node"><b>Arduino Nano</b><small>10 servo motors</small></div></div><div class="branches"><div class="node"><b>Camera → OpenCV</b><small>Face tracking → gaze / eye movement</small></div><div class="node"><b>Emotion Analysis</b><small>Text-based expression control</small></div><div class="node"><b>Music Playback</b><small>Experimental vocal-focus analysis → mouth motion</small></div></div><p class="arch-note">ASR engines are selectable alternatives. The three AI engines are selectable modes in the current control interface. Music-related mouth movement is experimental and should not be interpreted as validated singing or phoneme-level lip synchronization.</p></div></section>
@@ -174,9 +207,46 @@ header{flex-wrap:wrap}
 </main>
 <footer class="footer"><div><strong>HAZALKOUM ROBOTICS</strong><br>Expressive human–robot interaction</div><div>Functional prototype · Pre-commercial stage<br>New Mansoura University, Egypt</div></footer>
 </div>
+<div class="scroll-buddy" id="scrollBuddy" aria-label="Hazalkoum companion"><img src="IMG-20261212-WA0012.jpg" alt=""><span class="buddy-mouth"></span></div><div class="buddy-bubble" id="buddyBubble">Hey! Keep scrolling — I’ll show you how I work.</div>
 <dialog id="imageViewer" aria-label="Expanded project image"><button class="close" type="button">Close ✕</button><img alt="Expanded Hazalkoum project visual"></dialog>
 
 <script>
+
+const buddy=document.getElementById('scrollBuddy');
+const bubble=document.getElementById('buddyBubble');
+const heroStage=document.querySelector('.hero-stage');
+const heroBot=document.getElementById('heroBot');
+const phrases={
+ technology:"First, I listen and understand your words.",
+ control:"This is my Control Center — my human operator's cockpit.",
+ hardware:"These are the mechanisms that bring my expressions to life.",
+ benchmark:"We test how accurately I understand Egyptian Arabic.",
+ markets:"You can meet me in schools, exhibitions and reception spaces.",
+ business:"I can be customized for different places and needs.",
+ achievements:"A working prototype — and a team still improving it.",
+ documents:"Want the technical and business details?",
+ team:"That's the team building me. Thanks for stopping by!"
+};
+let scrollTick=false;
+function updateScrollCompanion(){
+ const y=window.scrollY;
+ const heroHeight=heroStage?heroStage.offsetHeight:600;
+ const progress=Math.min(1,Math.max(0,y/Math.max(1,heroHeight)));
+ if(heroBot){heroBot.style.transform='translateY('+(-progress*34)+'px) rotate('+(progress*7)+'deg) scale('+(1-progress*.13)+')'}
+ const show=y>Math.max(260,heroHeight*.58);
+ buddy.classList.toggle('on',show);
+ const current=[...document.querySelectorAll('main section[id]')].filter(s=>s.getBoundingClientRect().top<window.innerHeight*.55).pop();
+ if(current&&phrases[current.id]&&show){
+   bubble.textContent=phrases[current.id];
+   bubble.classList.add('on');
+   buddy.classList.add('talking');
+ }else{bubble.classList.remove('on');buddy.classList.remove('talking')}
+ scrollTick=false;
+}
+window.addEventListener('scroll',()=>{if(!scrollTick){requestAnimationFrame(updateScrollCompanion);scrollTick=true}},{passive:true});
+window.addEventListener('resize',updateScrollCompanion,{passive:true});
+updateScrollCompanion();
+
 const viewer=document.getElementById('imageViewer');
 const viewerImage=viewer.querySelector('img');
 document.querySelectorAll('.zoomable').forEach(img=>{img.addEventListener('click',()=>{viewerImage.src=img.src;viewerImage.alt=img.alt;viewer.showModal()})});
